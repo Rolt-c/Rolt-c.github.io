@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alwaleed</title>
+<meta name="description" content="Alwaleed — student developer building web applications with C#, ASP.NET and SQL Server.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, factual, a CV sheet more than a pitch.
+   IDEA: a ruled project ledger, like a well-set printed register.
+   PICTURE: the ledger itself, large, in the first screen.
+   COLOUR and TYPE: stone ground, black ink, one brick accent; Schibsted Grotesk.
+   LAYOUT: one column, strict start edge, thick top rules between sections. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#211e1b);
+  --ink:light-dark(#141210,#ece8e2);--mute:light-dark(#5d5852,#a49d94);
+  --rule:light-dark(#141210,#ece8e2);--hair:light-dark(#cfcac3,#3a3530);
+  --acc:light-dark(#c8371e,#ff6a4d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);overflow-x:clip;
+  font:16.5px/1.65 "Schibsted Grotesk",system-ui,sans-serif}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{color:var(--acc)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 max(5vw,18px)}
+
+/* top bar */
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px;border-bottom:1px solid var(--hair)}
+.bar .who{font-weight:700;font-size:15px;text-decoration:none}
+.bar nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.bar nav a{font-size:15px;text-decoration:none;padding:10px 10px;color:var(--mute)}
+.bar nav a:hover{color:var(--ink)}
+  background:transparent;color:var(--ink);border:1px solid var(--rule);border-radius:999px}
+@media(max-width:600px){.bar nav a{display:none}}
+
+/* intro */
+.intro{padding-block:clamp(48px,8vw,104px) clamp(28px,4vw,48px)}
+h1{font-size:clamp(38px,7vw,64px);line-height:1.08;margin:0 0 18px;font-weight:700;text-wrap:balance;letter-spacing:-.01em}
+.lede{font-size:clamp(18px,2.2vw,21px);max-width:38ch;margin:0 0 28px;color:var(--ink)}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;
+  text-decoration:none;font-weight:500;font-size:15px;border:1px solid var(--rule)}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn.solid:hover{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn svg{width:18px;height:18px;fill:currentColor;flex:none}
+
+/* sections */
+section{padding-block:clamp(28px,4vw,48px)}
+h2{font-size:15px;font-weight:700;margin:0;padding-top:12px;border-top:3px solid var(--rule);display:flex;justify-content:space-between;gap:12px}
+h2 small{font-weight:400;color:var(--mute);font-size:14px}
+
+/* ledger */
+.ledger{list-style:none;margin:0;padding:0}
+.row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr) 150px;gap:8px 32px;align-items:baseline;
+  padding:26px 0;border-bottom:1px solid var(--hair)}
+.row h3{margin:0;font-size:clamp(21px,2.6vw,26px);line-height:1.25;font-weight:700}
+.row h3 span.sub{display:block;font-size:14px;font-weight:400;color:var(--mute);margin-top:4px}
+.row p{margin:0 0 10px;max-width:60ch}
+.stack{font-size:14px;color:var(--mute)}
+.row .go{font-size:15px;font-weight:500;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;gap:6px;min-height:44px}
+.row .go::after{content:"↗";color:var(--acc)}
+.golinks{display:flex;gap:18px;flex-wrap:wrap;justify-content:flex-end}
+.row>.go{justify-self:end}
+@media(max-width:720px){.golinks{justify-content:flex-start}.row>.go{justify-self:start}}
+@media(max-width:720px){.row{grid-template-columns:minmax(0,1fr)}.row .go{min-height:36px}}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 32px;margin-top:22px}
+.skills h3{font-size:14px;font-weight:500;color:var(--mute);margin:0 0 6px}
+.skills ul{list-style:none;margin:0;padding:0}
+.skills li{padding:3px 0;font-weight:500}
+@media(max-width:760px){.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* contact + footer */
+.contact{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px}
+footer{padding-block:36px 48px;color:var(--mute);font-size:14px;border-top:1px solid var(--hair);margin-top:24px}
+
+@media(prefers-reduced-motion:no-preference){
+  .row{transition:background-color .2s}
+  .row:hover{background:linear-gradient(90deg,transparent,var(--panel) 12%,var(--panel) 88%,transparent)}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="bar">
+  <a class="who" href="#top">Alwaleed</a>
+  <nav>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+  <div class="intro">
+    <h1>Alwaleed</h1>
+    <p class="lede">
+      
+      Student developer building web applications with C#, ASP.NET and SQL Server.
+    </p>
+    <div class="links">
+      <a class="btn solid" href="https://github.com/Rolt-c" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        GitHub
+      </a>
+      <a class="btn" href="#projects">Projects</a>
+    </div>
+  </div>
+
+  <section id="projects">
+    <h2>Projects<small>4</small></h2>
+    <ul class="ledger">
+      <li class="row">
+        <h3>SQL Steps<span class="sub">Interactive SQL visualizer</span></h3>
+        <div>
+          <p>Type a SQL query and watch it run one clause at a time, in the order the database actually runs it. Rows are kept, dropped and grouped in front of you.</p>
+          <div class="stack">JavaScript · SQLite (WebAssembly) · HTML &amp; CSS</div>
+        </div>
+        <div class="golinks"><a class="go" href="https://rolt-c.github.io/sql-steps/" target="_blank" rel="noopener">Live</a><a class="go" href="https://github.com/Rolt-c/sql-steps" target="_blank" rel="noopener">GitHub</a></div>
+      </li>
+      <li class="row">
+        <h3>Article<span class="sub">Maqalati</span></h3>
+        <div>
+          
+          <p>Arabic article publishing platform with accounts, email confirmation, roles and an admin dashboard.</p>
+          <div class="stack">ASP.NET Core 8 · EF Core · Identity · MSTest</div>
+        </div>
+        <a class="go" href="https://github.com/Rolt-c/Article" target="_blank" rel="noopener">GitHub</a>
+      </li>
+      <li class="row">
+        <h3>University Registry<span class="sub">University management</span></h3>
+        <div>
+          
+          <p>Management of teachers, students, rooms and courses, with full CRUD and input validation.</p>
+          <div class="stack">ASP.NET MVC 5 · Entity Framework 6 · SQL Server</div>
+        </div>
+        <a class="go" href="https://github.com/Rolt-c/university-app" target="_blank" rel="noopener">GitHub</a>
+      </li>
+      <li class="row">
+        <h3>Inventory Storage System<span class="sub">Inventory management</span></h3>
+        <div>
+          
+          <p>Inventory management with reports, Excel/Word/PDF export and email alerts.</p>
+          <div class="stack">ASP.NET Web Forms · ADO.NET · Stored Procedures</div>
+        </div>
+        <a class="go" href="https://github.com/Rolt-c/inventory-storage-system" target="_blank" rel="noopener">GitHub</a>
+      </li>
+    </ul>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div><h3>Backend</h3>
+        <ul><li>C#</li><li>ASP.NET Core</li><li>ASP.NET MVC</li><li>Web Forms</li></ul></div>
+      <div><h3>Data</h3>
+        <ul><li>SQL Server</li><li>Entity Framework</li><li>ADO.NET</li></ul></div>
+      <div><h3>Frontend</h3>
+        <ul><li>HTML &amp; CSS</li><li>JavaScript</li><li>Bootstrap</li></ul></div>
+      <div><h3>Other</h3>
+        <ul><li>Java</li><li>Python</li><li>Git</li></ul></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <div class="contact">
+      <a class="btn solid" href="https://github.com/Rolt-c" target="_blank" rel="noopener">github.com/Rolt-c</a>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 Alwaleed</footer>
+</div>
+
+</body>
+</html>
